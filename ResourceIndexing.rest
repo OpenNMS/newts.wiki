@@ -1,9 +1,9 @@
 Description
------------
+===========
 For the most part, resources are opaque to Newts, you choose them to uniquely identify a group of metrics, using whatever convention makes sense to your application.  However, by enabling resource indexing [1]_ and conforming to a simple convention, it is possible for Newts to maintain a hierarchical index of observed resources on your behalf.
 
 Composing resource strings 
---------------------------
+==========================
 With resource indexing enabled, Newts will split each resource on the colon character (``:``), and persist a hierarchical representation.
 
 For example, consider the following set of resources and metrics:
@@ -18,7 +18,7 @@ For example, consider the following set of resources and metrics:
 | server1.example.com:memory          | used, free, shared, buffers, cached |
 +-------------------------------------+-------------------------------------+
 
-Given the resources and metrics shown above, Newts would create an index with a structure like the following::
+Given the resources and metrics shown above, Newts would create a navigable index with a structure like the following::
 
     |
     |--server0.example.com
@@ -45,5 +45,27 @@ Given the resources and metrics shown above, Newts would create an index with a 
     |    |   |-cached
     |
 
+Setup
+=====
+Resource indexing is enabled and configured for the REST endpoint through the YAML configuration file.  A working top-level sample section can be see below.
+
+    indexing:
+      enabled: true
+      maxThreads: 32
+      cassandra:
+        keyspace: newts
+        host: localhost
+        port: 9042
+
+The index is updated incrementally, each time samples are submitted to Newts.  The ``maxThreads`` directive configures the number of threads to use for background processing of the resource index, if the thread pool becomes exhausted, then new sample inserts will block until space is freed up.
+
+Initializing the Cassandra schema
+---------------------------------
+
+The schema is stored in ``src/main/resources`` in the org.opennms.newts/indexing-cassandra_
+    mvn exec:java -Dexec.mainClass=org.opennms.newts.persistence.cassandra.SchemaManager -Dexec.arguments=create
+
 
 .. [1] Resource indexing is currently an experimental feature.  It may change in backward incompatible ways in future releases, or be removed entirely.
+
+.. _org.opennms.newts/indexing-cassandra: https://github.com/OpenNMS/newts/tree/master/indexing/cassandra
