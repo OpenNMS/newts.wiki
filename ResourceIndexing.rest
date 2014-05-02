@@ -6,15 +6,44 @@ Composing resource strings
 --------------------------
 With resource indexing enabled, Newts will split each resource on the colon character (``:``), and persist a hierarchical representation.
 
-+-------------------------------------+-------------------------------------------------------+
-| Resource                            | Metrics                                               |
-+=====================================+=======================================================+
-| server0.example.com:networking:eth0 | ifInOctets, ifOutOctets, ifInErrors, ifOutErrors, etc |
-+-------------------------------------+-------------------------------------------------------+
-| server1.example.com:networking:eth1 | ifInOctets, ifOutOctets, ifInErrors, ifOutErrors, etc |
-+-------------------------------------+-------------------------------------------------------+
-| server1.example.com:memory          | used, free, shared, buffers, cached                   |
-+-------------------------------------+-------------------------------------------------------+
+For example, consider the following set of resources and metrics:
+
++-------------------------------------+-------------------------------------+
+| Resource                            | Metrics                             |
++=====================================+=====================================+
+| server0.example.com:networking:eth0 | ifInOctets, ifOutOctets             |
++-------------------------------------+-------------------------------------+
+| server1.example.com:networking:eth1 | ifInOctets, ifOutOctets             |
++-------------------------------------+--------------------------- ---------+
+| server1.example.com:memory          | used, free, shared, buffers, cached |
++-------------------------------------+-------------------------------------+
+
+Given the resources and metrics shown above, Newts would create an index with a structure like the following::
+
+    |
+    |--server0.example.com
+    |    |-networking
+    |        |-eth0
+    |            |-ifInOctets
+    |            |-ifOutOctets
+    |
+    |--server1.example.com
+    |    |-networking
+    |    |   |-eth0
+    |    |   |   |-ifInOctets
+    |    |   |   |-ifOutOctets
+    |    |   |
+    |    |   |-eth0
+    |    |       |-ifInOctets
+    |    |       |-ifOutOctets
+    |    |
+    |    |-memory
+    |    |   |-used
+    |    |   |-free
+    |    |   |-shared
+    |    |   |-buffered
+    |    |   |-cached
+    |
 
 
 .. [1] Resource indexing is currently an experimental feature.  It may change in backward incompatible ways in future releases, or be removed entirely.
