@@ -1,1 +1,20 @@
-For the most part, resources are opaque to Newts, you choose them, however they are formed they're expected to make sense to *you*.
+Description
+-----------
+For the most part, resources are opaque to Newts, you choose them to uniquely identify a group of metrics, using whatever convention makes sense to your application.  However, by enabling resource indexing [1]_ and conforming to a simple convention, it is possible for Newts to maintain a hierarchical index of observed resources on your behalf.
+
+Composing resource strings 
+--------------------------
+With resource indexing enabled, Newts will split each resource on the colon character (``:``), and persist a hierarchical representation.
+
++-------------------------------------+-------------------------------------------------------+
+| Resource                            | Metrics                                               |
++=====================================+=======================================================+
+| server0.example.com:networking:eth0 | ifInOctets, ifOutOctets, ifInErrors, ifOutErrors, etc |
++-------------------------------------+-------------------------------------------------------+
+| server1.example.com:networking:eth1 | ifInOctets, ifOutOctets, ifInErrors, ifOutErrors, etc |
++-------------------------------------+-------------------------------------------------------+
+| server1.example.com:memory          | used, free, shared, buffers, cached                   |
++-------------------------------------+-------------------------------------------------------+
+
+
+.. [1] Resource indexing is currently an experimental feature.  It may change in backward incompatible ways in future releases, or be removed entirely.
