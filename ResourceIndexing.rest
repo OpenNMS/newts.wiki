@@ -14,7 +14,7 @@ For example, consider the following set of resources and metrics:
 | server0.example.com:networking:eth0 | ifInOctets, ifOutOctets             |
 +-------------------------------------+-------------------------------------+
 | server1.example.com:networking:eth1 | ifInOctets, ifOutOctets             |
-+-------------------------------------+--------------------------- ---------+
++-------------------------------------+-------------------------------------+
 | server1.example.com:memory          | used, free, shared, buffers, cached |
 +-------------------------------------+-------------------------------------+
 
