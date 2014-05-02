@@ -67,6 +67,10 @@ The schema is stored in ``src/main/resources`` in the `org.opennms.newts/indexin
 
 *Note: The schema currently hard-codes keyspace creation, and will likely need to be hand edited for anything more than simple testing purposes. This is being tracked in http://issues.opennms.org/browse/NEWTS-14.*
 
+Accessing
+---------
+A REST API has not yet been implemented.  The (as of yet )undocumented Java API is here: https://github.com/OpenNMS/newts/tree/master/indexing/api/src/main/java/org/opennms/newts/api/indexing
+
 .. [1] Resource indexing is currently an experimental feature.  It may change in backward incompatible ways in future releases, or be removed entirely.
 
 .. _org.opennms.newts/indexing-cassandra: https://github.com/OpenNMS/newts/tree/master/indexing/cassandra
