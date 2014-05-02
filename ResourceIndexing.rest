@@ -47,9 +47,8 @@ Given the resources and metrics shown above, Newts would create a navigable inde
 
 Setup
 =====
-Resource indexing is enabled and configured for the REST endpoint through the YAML configuration file.  A working top-level sample section can be see below.
+Resource indexing is enabled and configured for the REST endpoint through the YAML configuration file.  A working top-level sample section can be see below::
 
-::
     indexing:
       enabled: true
       maxThreads: 32
