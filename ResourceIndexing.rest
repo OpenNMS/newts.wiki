@@ -61,8 +61,8 @@ The index is updated incrementally, each time samples are submitted to Newts.  T
 
 Initializing the Cassandra schema
 ---------------------------------
+The schema is stored in ``src/main/resources`` in the `org.opennms.newts/indexing-cassandra`_ source repository.  You can either import it using ``cqlsh``, or issue the following from the source directory::
 
-The schema is stored in ``src/main/resources`` in the `org.opennms.newts/indexing-cassandra`_
     mvn exec:java -Dexec.mainClass=org.opennms.newts.persistence.cassandra.SchemaManager -Dexec.arguments=create
 
 
