@@ -1,0 +1,1 @@
+For the most part, resources are opaque to Newts, you choose them, however they are formed they're expected to make sense to *you*.
