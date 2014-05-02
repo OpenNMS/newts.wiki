@@ -65,7 +65,7 @@ The schema is stored in ``src/main/resources`` in the `org.opennms.newts/indexin
 
     mvn exec:java -Dexec.mainClass=org.opennms.newts.persistence.cassandra.SchemaManager -Dexec.arguments=create
 
-*Note: The schema currently hard-codes keyspace creation, and will likely need to be hand edited for anything more than simple testing purposes. This is being tracked in NEWTS-14_.*
+*Note: The schema currently hard-codes keyspace creation, and will likely need to be hand edited for anything more than simple testing purposes. This is being tracked in `NEWTS-14`_.*
 
 .. [1] Resource indexing is currently an experimental feature.  It may change in backward incompatible ways in future releases, or be removed entirely.
 
