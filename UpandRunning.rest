@@ -3,6 +3,7 @@ Up and running in 10 minutes
 You need: Java 7 (OpenJDK 7, etc), and Maven 3
 
 ::
+
     # Terminal 1
     wget -O http://www.apache.org/dist/cassandra/2.0.7/apache-cassandra-2.0.7-bin.tar.gz
     tar xvf apache-cassandra-2.0.7-bin.tar.gz
@@ -26,6 +27,7 @@ You need: Java 7 (OpenJDK 7, etc), and Maven 3
 SLF4J may complain about logger implementations, you can safely ignore this
 
 ::
+
     java -jar target/newts-rest-1.0.0-SNAPSHOT.jar init example-config.yaml
     java -jar target/newts-rest-<version>-SNAPSHOT.jar server example-config.yaml
     
