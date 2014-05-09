@@ -20,7 +20,7 @@ Cassandra
 
 Newts
 -----
-At this point, if there were no exceptions, Cassandra will be running in the foreground, with log output printed to the connsole.  Open a new console, and enter the following::
+At this point, if there were no exceptions, Cassandra will be running in the foreground, with log output printed to the console.  Open a new console, and enter the following::
 
     # Terminal 2
     git clone https://github.com/OpenNMS/newts.git
