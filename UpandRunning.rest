@@ -35,8 +35,8 @@ Update the configuration for data and logging:
 
 Start Cassandra in the foreground:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 ::
+
     bin/cassandra -f
 
 Setting up Newts
