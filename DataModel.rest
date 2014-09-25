@@ -21,12 +21,11 @@ between a unique user-selected resource ID and the sample interval timestamps,
 which in turn have a one-to-many relationship with the metric/value pairs that
 constitute the group (see Fig 1).
 
-.. image:: images/Datamodel.png
+.. figure:: images/Datamodel.png
     :width: 600px
     :alt: Newts Data Model
 
-*Fig. 1: Structure that facilities queries for a range of time interval values,
-by resource, and yields results containing the full group of persisted values.*
+    *Fig. 1: Structure that facilities queryinga range of time interval values by resource; Yields results containing the full group of persisted values.*
 
 Samples
 ~~~~~~~
