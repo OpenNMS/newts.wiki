@@ -25,7 +25,7 @@ constitute the group (see Fig 1).
     :width: 600px
     :alt: Newts Data Model
 
-    *Fig. 1: Structure that facilities queryinga range of time interval values by resource; Yields results containing the full group of persisted values.*
+    *Fig. 1: Structure that facilities a range of time interval values by resource; Yields results containing the full group of persisted values.*
 
 Samples
 ~~~~~~~
