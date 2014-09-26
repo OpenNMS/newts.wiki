@@ -1,0 +1,186 @@
+Running a REST Service
+======================
+
+Newts provides a REST endpoint service based on the popular Dropwizard_
+project.
+
+.. contents:: Table of Contents
+
+Running
+~~~~~~~
+
+Upon a successful build of the project source, a dependency-bundled executable
+jar can be found in the ``rest/target`` directory.  Executing the jar with
+no arguments prints a brief command synopsis to standard out::
+  
+  usage: java -jar newts-rest-<version>.jar
+         [-h] [-v] {server,init} ...
+
+  positional arguments:
+    {server,init}          available commands
+
+  optional arguments:
+    -h, --help             show this help message and exit
+    -v, --version          show the service version and exit
+
+Initialization
+--------------
+A one-time initialization must be performed before starting the service for
+the first time::
+  
+  java -jar newts-rest-<version>.jar init config.yaml 
+
+Startup
+-------
+To start the REST service, execute the jar using the ``server`` sub-command::
+
+  java -jar newts-rest-<version>.jar server config.yaml
+
+
+Newts-specific configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cassandra
+---------
+
+.. code:: yaml
+   
+   cassandra:
+     keyspace: newts
+     host: localhost
+     port:9042
+     time-to-live: 31536000
+
+All
++++
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Default
+     - Description
+   * - keyspace
+     - newts
+     - Cassandra keyspace name.
+   * - host
+     - localhost
+     - Hostname of Cassandra node/cluster.
+   * - port
+     - 9042
+     - TCP port number of Cassandra node/cluster.
+   * - time-to-live
+     - 31536000
+     - Seconds to expiration of Cassandra columns.
+
+Search
+------
+
+.. code:: yaml
+
+   search:
+     enabled: true
+
+All
++++
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Default
+     - Description
+   * - enabled
+     - false
+     - Determines whether search indexing should be enabled.
+
+Reports
+-------
+
+.. code:: yaml
+
+   reports:
+     temps:
+       interval: 300
+       datasources:
+         - label: inlet
+           source: inletTemp
+           function: AVERAGE
+           heartbeat: 600
+         - label: outlet
+           source: outletTemp
+           function: AVERAGE
+           heartbeat: 600    
+       expressions:
+         - label: diff
+           expression: outlet - inlet
+       exports:
+         - inlet
+         - outlet
+         - diff
+
+All
++++
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Default
+     - Description
+   * - interval
+     - (none)
+     - The expected sample interval.
+
+Datasources
++++++++++++
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Default
+     - Description
+   * - label
+     - (none)
+     - The name of the aggregated datasource.
+   * - source
+     - (none)
+     - Stored metric name.
+   * - function
+     - (none)
+     - Aggregate function (currently one of ``MIN``, ``MAX``, ``AVERAGE``).
+   * - heartbeat
+     - (none)
+     - Upper bound on sample intervals, in seconds; Values outside ``heartbeat`` yield a ``NaN`` during aggregation.
+
+
+Expressions
++++++++++++
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Default
+     - Description
+   * - label
+     - (none)
+     - Name of the expression result.
+   * - expression
+     - (none)
+     - The expression to evaluate.
+       
+Exports
++++++++
+
+Exports consist of a list of valid datasource and expression labels from
+the report scope that should be exported to the result set.
+
+See also
+~~~~~~~~
+
+The complete `Dropwizard Configuration Reference`_.
+
+.. _Dropwizard: http://dropwizard.io
+.. _Dropwizard Configuration Reference: http://dropwizard.io/manual/configuration.html
