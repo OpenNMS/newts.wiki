@@ -45,7 +45,7 @@ Writing
 |                      |         'attributes': { 'os': 'linux' }             |
 |                      |       },                                            |
 |                      |       'timestamp': 1412009776000,                   |
-|                      |       'metric': 'utilization',                      |
+|                      |       'metric': 'temperature',                      |
 |                      |       'type': 'GAUGE',                              |
 |                      |       'value': 99.9                                 |
 |                      |     }                                               |
