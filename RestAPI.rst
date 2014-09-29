@@ -22,12 +22,15 @@ Writing
 |                      |       'resource': [object],                         |
 |                      |       'timestamp': [milliseconds],                  |
 |                      |       'metric': [string],                           |
-|                      |       'type': [string: GAUGE, COUNTER]              |
+|                      |       'type': [string],                             |
 |                      |       'value': [numeric],                           |
 |                      |       'attributes': [associative array]             |
 |                      |     }                                               |
 |                      |     ...                                             |
 |                      |   ]                                                 |
+|                      |                                                     |
+|                      | *Note: the type attribute is one of: COUNTER or     |
+|                      | GAUGE.*                                             |
 |                      |                                                     |
 |                      | *Note: Sample attributes are optional.*             |
 |                      |                                                     |
