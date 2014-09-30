@@ -1,6 +1,8 @@
 REST API
 ========
 
+.. contents:: Table of Contents
+
 Writing
 ~~~~~~~
 +----------------------+-----------------------------------------------------+
@@ -70,64 +72,180 @@ Writing
 Reading
 ~~~~~~~
 
+Samples
+-------
 +----------------------+-----------------------------------------------------+
-| **Description**      |                                                     |
+| **Description**      | Query for raw (unaggregated) samples.               |
 +----------------------+-----------------------------------------------------+
-| **URL**              |                                                     |
+| **URL**              | ``/samples/{resource_id}``                          |
 +----------------------+-----------------------------------------------------+
-| **Method**           |                                                     |
+| **Method**           | ``GET``                                             |
 +----------------------+-----------------------------------------------------+
-| **URL Params**       |                                                     |
+| **URL Params**       |  **Optional**:                                      |
+|                      |                                                     |
+|                      |  ``start=[timespec]``                               |
+|                      |      Query start time, specified as seconds since   |
+|                      |      the Unix epoch, or an `ISO 8601`_ timestamp.   |
+|                      |  ``end=[timespec]``                                 |
+|                      |      Query end time, specified as seconds since     |
+|                      |      the Unix epoch, or an `ISO 8601`_ timestamp.   |
+|                      |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Data Params**      |                                                     |
+| **Data Params**      | (none)                                              |
 +----------------------+-----------------------------------------------------+
-| **Success Response** |                                                     |
+| **Success Response** | Method returns a JSON array of "row" arrays, each   |
+|                      | containing one or more sample representation        |
+|                      | objects.  The inner, or "row" arrays contain        |
+|                      | results with common timestamps; They represent the  |
+|                      | available samples in a group, for some time period. |
+|                      |                                                     |
+|                      | .. code:: javascript                                |
+|                      |                                                     |
+|                      |   [                                                 |
+|                      |     [                                               |
+|                      |       {                                             |
+|                      |         "timestamp": [milliseconds],                |
+|                      |         "name": [string],                           |
+|                      |         "type": [string],                           |
+|                      |         "value": [numeric]                          |
+|                      |       },                                            |
+|                      |       ...                                           |
+|                      |     ],                                              |
+|                      |     ...                                             |
+|                      |   ]                                                 |
+|                      |                                                     |
+|                      | *Note: The type attribute is one of: COUNTER or     |
+|                      | GAUGE.*                                             |
+|                      |                                                     |
+|                      | *Note: Sample attributes are optional.*             |
+|                      |                                                     |
+|                      | **Example:**                                        |
+|                      |                                                     |
+|                      | .. code:: javascript                                |
+|                      |                                                     |
+|                      |   [                                                 |
+|                      |     [                                               |
+|                      |       {                                             |
+|                      |         "timestamp": 900007800000,                  |
+|                      |         "name": "speed",                            |
+|                      |         "type": "GAUGE",                            |
+|                      |         "value": 500.0                              |
+|                      |       }                                             |
+|                      |     ]                                               |
+|                      |   ]                                                 |
 +----------------------+-----------------------------------------------------+
-| **Error Response**   |                                                     |
+| **Error Response**   | (none)                                              |
 +----------------------+-----------------------------------------------------+
-| **Sample Call**      |                                                     |
+| **Sample Call**      | .. code:: sh                                        |
+|                      |                                                     |
+|                      |   curl http://localhost:8080/samples/hosts/web      |
+|                      |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Notes**            |                                                     |
+| **Notes**            | (none)                                              |
 +----------------------+-----------------------------------------------------+
 
+.. _ISO 8601: http://en.wikipedia.org/wiki/Iso8601
+
+Measurements
+------------
 +----------------------+-----------------------------------------------------+
-| **Description**      |                                                     |
+| **Description**      | Query for aggregated measurements.                  |
 +----------------------+-----------------------------------------------------+
-| **URL**              |                                                     |
+| **URL**              | ``/measurements/{report}/{resource}``               |
 +----------------------+-----------------------------------------------------+
-| **Method**           |                                                     |
+| **Method**           | ``GET``                                             |
 +----------------------+-----------------------------------------------------+
-| **URL Params**       |                                                     |
+| **URL Params**       | **Required:**                                       |
+|                      |                                                     |
+|                      | ``resolution=[period]``                             |
+|                      |   The resolution of measurements returned,          |
+|                      |   specified as an integer value, followed by a      |
+|                      |   resolution unit specifier character. Valid unit   |
+|                      |   specifiers are ``s``, ``m``, ``h``, ``d``, and    |
+|                      |   ``w``.                                            |
+|                      |                                                     |
+|                      |   Examples: ``15m``, ``1d``, ``1w`` (for 15         |
+|                      |   minutes, 1 day, and 1 week respectively).         |
+|                      |                                                     |
+|                      | **Optional:**                                       |
+|                      |                                                     |
+|                      | ``start=[timespec]``                                |
+|                      |   Query start time, specified as seconds since the  |
+|                      |   Unix epoch, or an `ISO 8601`_ timestamp.          |
+|                      | ``end=[timespec]``                                  |
+|                      |   Query end time, specified as seconds since the    |
+|                      |   Unix epoch, or an `ISO 8601`_ timestamp.          |
+|                      |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Data Params**      |                                                     |
+| **Data Params**      | (none)                                              |
 +----------------------+-----------------------------------------------------+
-| **Success Response** |                                                     |
+| **Success Response** | Method returns a JSON array of "row" arrays, each   |
+|                      | containing one or more measurement representation   |
+|                      | objects.  The inner, or "row" arrays contain        |
+|                      | results with common timestamps; They represent the  |
+|                      | aggregate results for a group, at some time         |
+|                      | interval.                                           |
+|                      |                                                     |
+|                      | .. code:: javascript                                |
+|                      |                                                     |
+|                      |   [                                                 |
+|                      |     [                                               |
+|                      |       {                                             |
+|                      |         "timestamp": [milliseconds],                |
+|                      |         "name": [string],                           |
+|                      |         "value": [numeric]                          |
+|                      |       },                                            |
+|                      |       ...                                           |
+|                      |     ],                                              |
+|                      |     ...                                             |
+|                      |   ]                                                 |
+|                      |                                                     |
+|                      | **Example:**                                        |
+|                      |                                                     |
+|                      | .. code:: javascript                                |
+|                      |                                                     |
+|                      |   [                                                 |
+|                      |     [                                               |
+|                      |       {                                             |
+|                      |         "timestamp": 900007800000,                  |
+|                      |         "name": "speed",                            |
+|                      |         "value": 500.0                              |
+|                      |       }                                             |
+|                      |     ]                                               |
+|                      |   ]                                                 |
 +----------------------+-----------------------------------------------------+
-| **Error Response**   |                                                     |
+| **Error Response**   | (none)                                              |
 +----------------------+-----------------------------------------------------+
 | **Sample Call**      |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Notes**            |                                                     |
+| **Notes**            | (none)                                              |
 +----------------------+-----------------------------------------------------+
 
 Search
 ~~~~~~
 +----------------------+-----------------------------------------------------+
-| **Description**      |                                                     |
+| **Description**      | Search resources.                                   |
 +----------------------+-----------------------------------------------------+
-| **URL**              |                                                     |
+| **URL**              | ``/search``                                         |
 +----------------------+-----------------------------------------------------+
-| **Method**           |                                                     |
+| **Method**           | ``GET``                                             |
 +----------------------+-----------------------------------------------------+
-| **URL Params**       |                                                     |
+| **URL Params**       | **Required:**                                       |
+|                      |                                                     |
+|                      | ``q=[search query]``                                |
+|                      |   Search query string (see: [[Search]]).            |
+|                      |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Data Params**      |                                                     |
+| **Data Params**      | (none)                                              |
 +----------------------+-----------------------------------------------------+
 | **Success Response** |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Error Response**   |                                                     |
+| **Error Response**   | (none)                                              |
 +----------------------+-----------------------------------------------------+
-| **Sample Call**      |                                                     |
+| **Sample Call**      | .. code:: sh                                        |
+|                      |                                                     |
+|                      |   curl http://host:8080/search/q=americas           |
+|                      |                                                     |
 +----------------------+-----------------------------------------------------+
-| **Notes**            |                                                     |
+| **Notes**            | (none)                                              |
 +----------------------+-----------------------------------------------------+
