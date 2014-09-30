@@ -233,12 +233,48 @@ Search
 | **URL Params**       | **Required:**                                       |
 |                      |                                                     |
 |                      | ``q=[search query]``                                |
-|                      |   Search query string (see: [[Search]]).            |
+|                      |   Search query string (see: Search_).               |
 |                      |                                                     |
 +----------------------+-----------------------------------------------------+
 | **Data Params**      | (none)                                              |
 +----------------------+-----------------------------------------------------+
-| **Success Response** |                                                     |
+| **Success Response** | Returns an array of search result objects.  Each    |
+|                      | search result object contains an attribute for the  |
+|                      | corresponding resource, and an array of the         |
+|                      | associated metric names.                            |
+|                      |                                                     |
+|                      | .. code:: javascript                                |
+|                      |                                                     |
+|                      |   [                                                 |
+|                      |     {                                               |
+|                      |       "resource" : [object]                         |
+|                      |       "metrics" : [string array]                    |
+|                      |     }                                               |
+|                      |     ..                                              |
+|                      |   ]                                                 |
+|                      |                                                     |
+|                      | **Example:**                                        |
+|                      |                                                     |
+|                      | .. code:: javascript                                |
+|                      |                                                     |
+|                      |   [                                                 |
+|                      |     {                                               |
+|                      |       "resource" : {                                |
+|                      |         "id" : "/hosts/web/processors",             |
+|                      |         "attributes" : {                            |
+|                      |            "location" : "americas"                  |
+|                      |         }                                           |
+|                      |       },                                            |
+|                      |       "metrics" : [                                 |
+|                      |         "cpu0",                                     |
+|                      |         "cpu1",                                     |
+|                      |         "cpu2",                                     |
+|                      |         "cpu3"                                      |
+|                      |       ]                                             |
+|                      |     }                                               |
+|                      |     ..                                              |
+|                      |   ]                                                 |
+|                      |                                                     |
 +----------------------+-----------------------------------------------------+
 | **Error Response**   | (none)                                              |
 +----------------------+-----------------------------------------------------+
@@ -249,3 +285,5 @@ Search
 +----------------------+-----------------------------------------------------+
 | **Notes**            | (none)                                              |
 +----------------------+-----------------------------------------------------+
+
+.. _Search: https://github.com/OpenNMS/newts/wiki/Search
