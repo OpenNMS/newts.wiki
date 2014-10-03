@@ -7,7 +7,7 @@ Newts is a massively scalable time series data store based on
 Strangeloop 2014 Presentation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. image:: https://img.youtube.com/vi/ovMo5pIMj8M/0.jpg
+.. image:: images/strangeloop-vid.png
    :alt: Strangeloop Presentation
    :target: https://www.youtube.com/watch?v=ovMo5pIMj8M
 
