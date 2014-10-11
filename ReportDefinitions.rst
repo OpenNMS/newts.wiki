@@ -3,7 +3,7 @@ Aggregations
 
 Newts persists data as raw samples, and so must perform aggregations inline.
 When so queried, raw samples are processed through pipelines that are defined
-on a per report basis (see Fig 1).
+on a per report basis.
 
 .. figure:: images/AggregationPipeline.png
    :width: 650px
