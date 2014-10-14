@@ -37,20 +37,22 @@ issue the following commands to modify the config so that data is stored
 in the ``/tmp/`` directory.  *Do not do this for a system you intend to run
 in production.*
 
-::
+.. code:: sh
 
     sed -i "s/var\/lib/tmp/g" conf/cassandra.yaml
     sed -i "s/var\/log/tmp/g" conf/log4j-server.properties
 
 Start Cassandra in the foreground:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-::
+.. code:: sh
 
     bin/cassandra -f
 
 Setting up Newts
 ----------------
-At this point, if there were no exceptions, Cassandra will be running in the foreground, with log output printed to the console.  Open a new console, and enter the following::
+At this point, if there were no exceptions, Cassandra will be running in the foreground, with log output printed to the console.  Open a new console, and enter the following:
+
+.. code:: sh
 
     # Terminal 2
     git clone https://github.com/OpenNMS/newts.git
@@ -61,7 +63,9 @@ At this point, if there were no exceptions, Cassandra will be running in the for
 
 This downloads and builds the Newts source, and installs it to your Maven repository (usually ``~/.m2/repository``).
 
-Next, we'll initialize (create the Newts schema), and start the REST endpoint::
+Next, we'll initialize (create the Newts schema), and start the REST endpoint:
+
+.. code:: sh
 
     # Terminal 2
     cd $NEWTSSRC/rest
@@ -78,14 +82,14 @@ Testing
 
 Import samples:
 ~~~~~~~~~~~~~~~
-::
+.. code:: sh
 
     # Terminal 3
     curl -D - -X POST -H "Content-Type: application/json" -d @samples.txt http://0.0.0.0:8080/samples
 
 Read samples:
 ~~~~~~~~~~~~~
-::
+.. code:: sh
 
     curl -D - -X GET 'http://0.0.0.0:8080/samples/%2Flocalhost%2Fchassis%2Ftemps?start=1998-07-09T12:05:00-0500&end=1998-07-09T13:15:00-0500'; echo
 
