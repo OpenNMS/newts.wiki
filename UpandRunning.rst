@@ -81,8 +81,7 @@ Import samples:
 ::
 
     # Terminal 3
-    curl -D - -X POST -H "Content-Type: application/json" -d @samples.txt \
-            http://0.0.0.0:8080/samples
+    curl -D - -X POST -H "Content-Type: application/json" -d @samples.txt http://0.0.0.0:8080/samples
 
 Read samples:
 ~~~~~~~~~~~~~
