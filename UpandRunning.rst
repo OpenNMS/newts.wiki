@@ -19,15 +19,24 @@ Open a new terminal and:
 
 Download and extract Cassandra:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Substitute ``${version}`` below with the version of Cassandra to download.  The
+latest 2.0.x version of Cassandra is recommended (version 2.0.10 at the time of
+this writing).
+
 ::
 
     # Terminal 1
-    wget -O http://www.apache.org/dist/cassandra/2.0.7/apache-cassandra-2.0.7-bin.tar.gz
-    tar xvf apache-cassandra-2.0.7-bin.tar.gz
-    cd apache-cassandra-2.0.7/
+    wget http://www.apache.org/dist/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz
+    tar xvf apache-cassandra-${version}-bin.tar.gz
+    cd apache-cassandra-${version}/
 
 Update the configuration for data and logging:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This assumes a *scratch install* of Cassandra in order to test out Newts, so
+issue the following commands to modify the config so that data is stored
+in the ``/tmp/`` directory.  *Do not do this for a system you intend to run
+in production.*
+
 ::
 
     sed -i "s/var\/lib/tmp/g" conf/cassandra.yaml
@@ -65,21 +74,21 @@ Next, we'll initialize (create the Newts schema), and start the REST endpoint::
 
 Testing
 -------
-``$NEWTS/rest/measurements.txt`` contains samples in the JSON representation that Newts expects.  Importing these samples is a quick way to be sure everything is working.
+``$NEWTS/rest/samples.txt`` contains samples in the JSON representation that Newts expects.  Importing these samples is a quick way to be sure everything is working.
 
 Import samples:
 ~~~~~~~~~~~~~~~
 ::
 
     # Terminal 3
-    curl -D - -X POST -H "Content-Type: application/json" -d @measurements.txt \
+    curl -D - -X POST -H "Content-Type: application/json" -d @samples.txt \
             http://0.0.0.0:8080/samples
 
 Read samples:
 ~~~~~~~~~~~~~
 ::
 
-    curl -D - -X GET 'http://0.0.0.0:8080/samples/localhost%3Achassis%3Atemps?start=1998-07-09T12:05:00-0500&end=1998-07-09T13:15:00-0500'; echo
+    curl -D - -X GET 'http://0.0.0.0:8080/samples/%2Flocalhost%2Fchassis%2Ftemps?start=1998-07-09T12:05:00-0500&end=1998-07-09T13:15:00-0500'; echo
 
 Next Steps
 ----------
