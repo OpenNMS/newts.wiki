@@ -23,7 +23,7 @@ Substitute ``${version}`` below with the version of Cassandra to download.  The
 latest 2.0.x version of Cassandra is recommended (version 2.0.10 at the time of
 this writing).
 
-::
+.. code:: sh
 
     # Terminal 1
     wget http://www.apache.org/dist/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz
