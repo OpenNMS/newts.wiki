@@ -59,7 +59,7 @@ At this point, if there were no exceptions, Cassandra will be running in the for
     NEWTSSRC=`pwd`/newts
     
     cd $NEWTSSRC
-    mvn install
+    mvn package -PsuperJar
 
 This downloads and builds the Newts source, and installs it to your Maven repository (usually ``~/.m2/repository``).
 
