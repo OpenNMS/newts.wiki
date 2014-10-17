@@ -130,7 +130,10 @@ All
      - Description
    * - interval
      - (none)
-     - The expected sample interval.
+     - The expected sample interval.  Intervals are specified as a numeric
+       value followed by one of ``w``, ``d``, ``h``, ``m``, ``s``, and
+       ``ms`` (for weeks, days, hours, minutes, seconds, and millseconds
+       respectively).
 
 Datasources
 +++++++++++
@@ -152,7 +155,10 @@ Datasources
      - Aggregate function (currently one of ``MIN``, ``MAX``, ``AVERAGE``).
    * - heartbeat
      - (none)
-     - Upper bound on sample intervals, in seconds; Values outside ``heartbeat`` yield a ``NaN`` during aggregation.
+     - Upper bound on sample intervals; Values outside ``heartbeat`` yield
+       a ``NaN`` during aggregation.  Specified as a numeric value followed
+       by one of ``w``, ``d``, ``h``, ``m``, ``s``, and ``ms`` (for weeks,
+       days, hours, minutes, seconds, and millseconds respectively).
 
 
 Expressions
