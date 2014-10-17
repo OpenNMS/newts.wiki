@@ -155,16 +155,16 @@ Finally, we want all values scaled to Kbytes.
      ...
     
      traffic:
-       interval: 300
+       interval: 300s
        datasources:
          - label: in
            source: ifInOctets
            function: AVERAGE
-           heartbeat: 600
+           heartbeat: 600s
          - label: out
            source: ifOutOctets
            function: AVERAGE
-           heartbeat: 600
+           heartbeat: 600s
        expressions:
          - label: inKbytes
            expression: in / 8 / 1024

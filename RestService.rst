@@ -101,16 +101,16 @@ Reports
 
    reports:
      temps:
-       interval: 300
+       interval: 300s
        datasources:
          - label: inlet
            source: inletTemp
            function: AVERAGE
-           heartbeat: 600
+           heartbeat: 600s
          - label: outlet
            source: outletTemp
            function: AVERAGE
-           heartbeat: 600    
+           heartbeat: 600s    
        expressions:
          - label: diff
            expression: outlet - inlet
