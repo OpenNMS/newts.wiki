@@ -27,7 +27,7 @@ this writing).
 
     # Terminal 1
     wget http://www.apache.org/dist/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz
-    tar xvf apache-cassandra-${version}-bin.tar.gz
+    tar zxvf apache-cassandra-${version}-bin.tar.gz
     cd apache-cassandra-${version}/
 
 Update the configuration for data and logging:
