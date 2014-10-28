@@ -13,7 +13,7 @@ and an associate array called ``attributes``.
 .. code:: python
 
    {
-     'id' : '/web.example.com/traffic/eth0',
+     'id' : 'web.example.com:traffic:eth0',
      'attributes' : { 'platform': 'linux', 'category': 'server' }
    }
 
