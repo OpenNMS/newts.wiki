@@ -86,7 +86,7 @@ doesn't preclude occasionally filtering out a subset for other uses).  If your
 use case is graphing, then chances are there is a 1:1 correlation between the
 group a resource represents, and a corresponding graph.
 
-By convention, multi-part resource IDs are slash-delimited (``/``). 
+By convention, multi-part resource IDs are colon-delimited (``:``). 
 
 Timestamp
 ---------

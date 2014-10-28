@@ -18,7 +18,7 @@ and an associate array called ``attributes``.
    }
 
 During the indexing process, Newts will tokenize the ``id`` member by
-splitting on the slash character (``/``), and index the resulting sequence.
+splitting on the colon character (``:``), and index the resulting sequence.
 Additionally, each of the key/value pairs of ``attributes`` are indexed as
 individual terms.
    
