@@ -4,6 +4,6 @@
   1. [[Running a REST Service|RestService]]
   1. [[Aggregation|ReportDefinitions]]
   1. [[Search]]
-  1. API
+  1. API Reference
     * [[Java|JavaAPI]]
     * [[REST|RestAPI]]
