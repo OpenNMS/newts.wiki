@@ -28,9 +28,9 @@ Open a new terminal and:
 
 Download and extract Cassandra
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Substitute ${version} below with the version of Cassandra to download. The latest
-2.0.x version of Cassandra is recommended (version 2.0.11 at the time of this
-writing).
+Substitute ``${version}`` below with the version of Cassandra to download. The
+latest 2.0.x version of Cassandra is recommended (version 2.0.11 at the time of
+this writing).
 
 .. code:: sh
 
