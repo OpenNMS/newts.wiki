@@ -1,5 +1,5 @@
 ### Documentation
-  1. [[Getting Started|UpandRunning]]
+  1. [[Getting Started|GettingStarted]]
   1. [[Data Model|DataModel]]
   1. [[Running a REST Service|RestService]]
   1. [[Using the Java API|UsingJava]]
