@@ -4,7 +4,7 @@ How To Release
 Prerequisites
 -------------
 You must have a GPG key, the correct Sonatype OSSRH karma, and an appropriate
-``/.m2/settings.xml``.  See http://central.sonatype.org/pages/apache-maven.html.
+``$HOME/.m2/settings.xml``.  See http://central.sonatype.org/pages/apache-maven.html.
 
 
 Update versioning
