@@ -9,7 +9,7 @@ running on a single node.
 Requirements
 ------------
 * Java 7 (OpenJDK, Oracle, etc)
-* wget
+* curl
 * tar
 * sed
 
@@ -36,7 +36,7 @@ this writing).
 
    # Terminal 1
    version=2.0.11
-   wget http://www.apache.org/dist/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz
+   curl http://www.apache.org/dist/cassandra/${version}/apache-cassandra-{${version}}-bin.tar.gz -o "apache-cassandra-#1-bin.tar.gz"
    tar zxvf apache-cassandra-${version}-bin.tar.gz
    cd apache-cassandra-${version}/
 
@@ -74,7 +74,7 @@ The latest stable release can be downloaded from Github_.
 .. code:: sh
 
    # Terminal 2
-   wget https://github.com/OpenNMS/newts/releases/download/1.0.0/newts-1.0.0-bin.tar.gz
+   curl -L https://github.com/OpenNMS/newts/releases/download/1.0.0/newts-1.0.0-bin.tar.gz -o newts-1.0.0-bin.tar.gz
    tar xvf newts-1.0.0-bin.tar.gz
    cd newts-1.0.0
 
@@ -122,7 +122,7 @@ working.
 .. code:: sh
 
     # Terminal 3
-    wget https://raw.githubusercontent.com/OpenNMS/newts/master/rest/samples.txt
+    curl https://raw.githubusercontent.com/OpenNMS/newts/master/rest/samples.txt -o samples.txt
     curl -D - -X POST -H "Content-Type: application/json" -d @samples.txt http://0.0.0.0:8080/samples
 
 
