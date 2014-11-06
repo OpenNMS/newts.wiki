@@ -6,35 +6,41 @@ project.
 
 .. contents:: Table of Contents
 
-Running
-~~~~~~~
-
-Upon a successful build of the project source, a dependency-bundled executable
-jar can be found in the ``rest/target`` directory.  Executing the jar with
-no arguments prints a brief command synopsis to standard out::
-  
-  usage: java -jar newts-rest-<version>.jar
-         [-h] [-v] {server,init} ...
-
-  positional arguments:
-    {server,init}          available commands
-
-  optional arguments:
-    -h, --help             show this help message and exit
-    -v, --version          show the service version and exit
 
 Initialization
---------------
+~~~~~~~~~~~~~~
 A one-time initialization must be performed before starting the service for
-the first time::
-  
-  java -jar newts-rest-<version>.jar init config.yaml 
+the first time; The ``init`` script accepts as it's only argument, a Newts
+config file, and when invoked creates all necessary Cassandra schema.
 
-Startup
--------
-To start the REST service, execute the jar using the ``server`` sub-command::
+.. code:: sh
 
-  java -jar newts-rest-<version>.jar server config.yaml
+    bin/init etc/config.yaml 
+
+Running
+~~~~~~~
+Running the ``bin/newts`` with no arguments outputs command synopsis.
+
+.. code:: sh
+
+    bin/newts
+    Usage: java NewtsDaemon -c CFGFILE [-D] [-p PIDFILE] [-h]
+      -D (--daemonize)      : Detach and run in the background
+      -c (--config) CFGFILE : Path to configuration file (required).
+      -h (--help)           : Print usage informations.
+      -p (--pid) PIDFILE    : Path to PID file (default: newtsd.pid)
+
+To run Newts in the foreground (the default):
+
+.. code:: sh
+
+    bin/newts -c etc/config.yaml
+
+To daemonize, and store the PID in ``/var/run/newts.pid``:
+
+.. code:: sh
+
+    bin/newts -D -p /var/run/newts.pid -f etc/config.yaml
 
 
 Newts-specific configuration
