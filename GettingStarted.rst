@@ -50,8 +50,8 @@ production.
 .. code:: sh
 
    # Terminal 1
-   sed -i "s/var\/lib/tmp/g" conf/cassandra.yaml
-   sed -i "s/var\/log/tmp/g" conf/log4j-server.properties
+   sed -i -e "s/var\/lib/tmp/g" conf/cassandra.yaml
+   sed -i -e "s/var\/log/tmp/g" conf/log4j-server.properties
 
 Start Cassandra in the foreground
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
