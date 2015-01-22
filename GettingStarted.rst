@@ -135,6 +135,12 @@ Finally, we should be able to read back some of the samples inserted above.
     # Terminal 3
     curl -D - -X GET 'http://0.0.0.0:8080/samples/localhost:chassis:temps?start=1998-07-09T12:05:00-0500&end=1998-07-09T13:15:00-0500'; echo
 
+Web UI
+~~~~~~
+New in 1.1, is a simple web interface.  While too simplistic for most serious
+applications, the web UI is a handy means of verifying that everything works.
+Point your browser at http://localhost:8080/ui/, click *Debug* to insert some
+random sample data, and then *Search* to locate and graph it.
 
 
           
