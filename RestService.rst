@@ -56,6 +56,7 @@ Cassandra
      host: localhost
      port:9042
      time-to-live: 31536000
+     compression: none
 
 All
 +++
@@ -78,6 +79,9 @@ All
    * - time-to-live
      - 31536000
      - Seconds to expiration of Cassandra columns.
+   * - compression
+     - none
+     - Compression scheme to use for Cassandra queries. One of `none`, `lzr`, or `snappy`.
 
 Search
 ------
