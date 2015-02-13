@@ -90,6 +90,7 @@ Search
 
    search:
      enabled: true
+     maxCacheEntries: 1000000
 
 All
 +++
@@ -103,6 +104,10 @@ All
    * - enabled
      - false
      - Determines whether search indexing should be enabled.
+   * - maxCacheEntries
+     - 1000000
+     - The number of previously indexed resources to maintain a cached state
+       of (avoids unnecessary, redundant (re)indexing).
 
 Reports
 -------
