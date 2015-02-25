@@ -69,8 +69,8 @@ Next, we'll initialize (create the Newts schema), and start the REST endpoint:
 
     # Terminal 2
     cd $NEWTSSRC/rest
-    java -jar target/newts-rest-1.0.0-SNAPSHOT.jar init example-config.yaml
-    java -jar target/newts-rest-1.0.0-SNAPSHOT.jar server example-config.yaml
+    java -jar target/newts-rest-1.1.0-SNAPSHOT.jar init example-config.yaml
+    java -jar target/newts-rest-1.1.0-SNAPSHOT.jar server example-config.yaml
 
 *Note:  During initialization, SLF4J may complain about logger implementations, you can safely ignore this.*
 
