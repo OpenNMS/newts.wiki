@@ -37,19 +37,30 @@ using a colon (``:``).  For example::
 
   platform:windows
 
-
 Boolean Operators
 -----------------
 
 OR
 +++
-At the time of this writing, ``OR`` is the only supported boolean operation,
-it is the default, and always implicit.  *Use of the OR keyword is not
-yet supported.*
 
 Example::
 
-  platform:windows server
+  platform:windows OR server
 
+AND
++++
+
+Example::
+
+  platform:windows AND server
+
+Grouped Terms
+-------------
+
+Query terms can be grouped together with parenthesis and used in conjunction with boolean operators.
+
+Example::
+
+  platform:windows AND (memory:large OR cpu:large)
 
 .. _Lucene Query Syntax: http://lucene.apache.org/core/2_9_4/queryparsersyntax.html
