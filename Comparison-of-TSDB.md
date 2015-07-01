@@ -43,7 +43,7 @@ Graphite (http://graphite.wikidot.com/whisper)
 ### Technology
 File based datastore written in Python.  It has different requirements for time series than RRD which they spell out on their website.  Essentially, they need to be able to skip updates, which is impossible with RRD.  RRD considers a late update to be just the next update in the file.  In order to "skip" some you would need to write NaN until you get to the new time.
 
-You also can't work backwords to post a previous value that was missed.  You could compensate and do this in your RRD library but it would be very IO intensive to do so, so they wrote a new TSDB.
+You also can't work backwards in RRD to post a previous value that was missed.  You could compensate and do this in your RRD library but it would be very IO intensive to do so, so they wrote a new TSDB.
 ### Limitations
 - Slow, but not enough to stop people using it for 1 minute or less polling precision
 - Can't scale horizontally.  Doesn't scale well in general (needs raided SSD or big SAN)
