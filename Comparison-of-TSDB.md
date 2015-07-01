@@ -8,7 +8,7 @@ One thing that I don't list in the limitations is library or program support.  I
 
 # Who am I?
 
-Just some guy who needed to write clients for accessing TSDB's, so I wanted to figure out which one I should use, and now I don't know.  I like the people doing OpenNMS things so I thought I would spam their wiki with this in the hopes it benefits everyone.
+Just some guy who needed a TSDB for some projects I work on, so I wanted to figure out which one I should use, and now I don't know.  I like the people doing OpenNMS things so I thought I would spam their wiki with this in the hopes it benefits everyone.
 
 ## RRD
 ### Who 
