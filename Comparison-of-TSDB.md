@@ -178,3 +178,10 @@ Java based Cassandra-backed system.  This will use delayed aggregation (aggregat
 
 ### License
 Apache V2
+
+
+# Links
+## Another comparison with others I hadn't found yet
+http://www.erol.si/2015/01/the-complete-list-of-all-timeseries-databases-for-your-iot-project/
+## A breakdown from someone who has used some of the databases
+https://lobste.rs/s/kjn5an/recommended_reading_for_building_time_series_databases
