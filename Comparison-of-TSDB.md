@@ -141,6 +141,21 @@ Clojure application, Cassandra-backed system.  Seems to be based around Graphite
 ### License
 Attribution, Share-alike
 
+## Level-TSD
+### Who
+InMobi (https://github.com/InMobi/level-tsd)
+### Technology
+An embedded database based on leveldb that is tailored to graphite.  This was written after Ceres was considered and limitations found in it's use (specifically with inode usage).  They also tested postgres arrays as a datastore, and found them to be faster than Whisper and Ceres but had problems with the design creating a need for constant VACUUM.
+
+While this is a single-system datastore, they were able to scale to 500K metrics/minute on raid5 4x15K drives.
+http://www.inmobi.com/blog/2014/01/24/extending-graphites-mileage
+### Limitations
+- No horizontal scalability
+- LevelDB only allows one process to access the database at a time, so no multi-core threading
+- Project hasn't been updated in 5 months
+
+### License
+Apache V2
 
 ## Ceres
 ### Who
