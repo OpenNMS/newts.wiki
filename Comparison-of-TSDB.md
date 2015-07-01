@@ -129,6 +129,19 @@ Java based Cassandra-backed system.  Has fixed rollup intervals for aggregation 
 ### License
 Apache V2
 
+## Cyanite
+### Who
+http://cyanite.io
+### Technology
+Clojure application, Cassandra-backed system.  Seems to be based around Graphite.
+### Limitations
+- Lots of open issues
+- Might only work with Graphite currently
+
+### License
+Attribution, Share-alike
+
+
 ## Ceres
 ### Who
 Graphite
