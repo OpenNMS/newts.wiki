@@ -21,6 +21,7 @@ Cacti, Nagios, Zenoss, MRTG, munin
 - Reboots need "spike removal" or other manual intervention to fix the data due to counter resets (this may apply to all TSDB's)
 - Heavy disk writes with 5 IOPS per value updated
 - Scaling horizontally is a completely manual operation since it is a library, there is no daemon so you can't "run this" on multiple systems to gain redundancy or split load
+
 ### License
 GPL2
 
@@ -32,6 +33,7 @@ File based datastore written in Java. Supports built-in functions like min/max/a
 ### Limitations
 - Has the same problems as RRD
 - Has fewer aggregation functions written for it (this may have changed)
+
 ### License
 LGPL
 
@@ -46,6 +48,7 @@ You also can't work backwords to post a previous value that was missed.  You cou
 - Slow, but not enough to stop people using it for 1 minute or less polling precision
 - Can't scale horizontally.  Doesn't scale well in general (needs raided SSD or big SAN)
 - Pain to install (?) 
+
 ### License
 Apache V2
 
@@ -61,6 +64,7 @@ Runs on Hadoop and HBase.  Data is stored exactly as provided without aggregatio
 - Ironically, it manipulates the data returned so it might not be exactly as it is stored
 - People say it's a pain to run an HBase cluster.  I imagine it's easier now with puppet/chef/etc.
 - According to InfluxDB startup thing, "it was too easy to create hot spots that would kill performance"
+
 ### License
 GPL3
 
@@ -71,6 +75,7 @@ http://kairosdb.github.io/
 Can use in-memory H2 database (for testing) or Cassandra.  Supports aggregation using built-in functions like min/max/avg.  This project started as a fork of OpenTSDB due to differing requirements.  
 ### Limitations
 - unknown
+
 ### License
 Apache V2
 
@@ -81,6 +86,7 @@ https://influxdb.com/
 Written in Go.  No underlying database (like Cassandra or HBase).  Has the ability to compute queries continuously and send the data to the client.
 ### Limitations
 - Clustering, Replication and HA are in "alpha" state
+
 ### License
 MIT
 
@@ -91,6 +97,7 @@ Soundcloud (http://prometheus.io)
 Written in Go. File based datastore with external indexing and in-memory cache.  Made to be better and faster than Graphite but easier than something like OpenTSDB.  InfluxDB didn't exist when they started building it.  When compared, InfluxDB uses more diskspace per metric.
 ### Limitations
 - Horizontal scaling isn't possible (they acknowledge this, but seem to be working on being the best single-system monitoring solution)
+
 ### License
 Apache V2
 
@@ -106,6 +113,7 @@ https://github.com/Quantiply/druid-vagrant
 
 ### Limitations
 - unknown
+
 ### License
 Apache V2
 
@@ -117,10 +125,9 @@ Java based Cassandra-backed system.  Has fixed rollup intervals for aggregation 
 ### Limitations
 - Seems to be a work in progress, or perhaps it's exactly what was needed by rackspace without the extra bits
 - no API, the part that handled that was not open sourced so you need to write to the database in Java or write your own compatibility layer
+
 ### License
 Apache V2
-
-# Future TSDBs
 
 ## Ceres
 ### Who
@@ -129,6 +136,7 @@ Graphite
 Distributed database written in Python.  Not a fixed-sized db, but instead aggregation and expiration will be done by maintenance plugins in Carbon.  Is in a partially usable state (people are reporting they are using it in "production" but documentation is incomplete and development is slow)
 ### Limitations
 - ??
+
 ### License
 Apache V2
 
@@ -139,5 +147,6 @@ The Opennms Group (http://opennms.org)
 Java based Cassandra-backed system.  This will use delayed aggregation (aggregation at read) to make things fast.
 ### Limitations
 - ?? at a guess, runaway disk space until read/rollup intervals happen.  Maybe there will be a maintenance task that can run at slow times/late hours to aggregate graphs.
+
 ### License
 Apache V2
