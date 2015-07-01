@@ -20,7 +20,7 @@ Cacti, Nagios, Zenoss, MRTG, munin
 ### Limitations
 - Reboots need "spike removal" or other manual intervention to fix the data due to counter resets (this may apply to all TSDB's)
 - Heavy disk writes with 5 IOPS per value updated
-- Scaling horizontally is a completely manual operation since it is a library, there is no daemon so you can't "run this" on multiple systems to gain redundancy or split load
+- Scaling horizontally is a completely manual operation since it is a library, there is no daemon so you can't run something on multiple systems to gain redundancy or split load
 
 ### License
 GPL2
