@@ -23,7 +23,7 @@ Writing
 |                      |     {                                               |
 |                      |       'resource': [object],                         |
 |                      |       'timestamp': [milliseconds],                  |
-|                      |       'metric': [string],                           |
+|                      |       'name': [string],                             |
 |                      |       'type': [string],                             |
 |                      |       'value': [numeric],                           |
 |                      |       'attributes': [associative array]             |
@@ -47,7 +47,7 @@ Writing
 |                      |         'attributes': { 'os': 'linux' }             |
 |                      |       },                                            |
 |                      |       'timestamp': 1412009776000,                   |
-|                      |       'metric': 'temperature',                      |
+|                      |       'name': 'temperature',                        |
 |                      |       'type': 'GAUGE',                              |
 |                      |       'value': 99.9                                 |
 |                      |     }                                               |
