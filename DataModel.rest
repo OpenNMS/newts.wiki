@@ -112,9 +112,9 @@ currently one of:
   stock
   price.
 ``ABSOLUTE``
-  Not yet implemented (See: NEWTS-7_).
+  Assumes the previous value is set to ``0``.
 ``DERIVE``
-  Not yet implemented (See: NEWTS-7_).
+  Similar to a ``COUNTER`` but allows negative values. For example a bidirectional pump.
 
 Value
 -----
