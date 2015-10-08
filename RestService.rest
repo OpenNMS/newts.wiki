@@ -55,6 +55,8 @@ Cassandra
      keyspace: newts
      host: localhost
      port:9042
+     username: cassandra
+     password: cassandra
      time-to-live: 31536000
      compression: none
 
@@ -76,6 +78,12 @@ All
    * - port
      - 9042
      - TCP port number of Cassandra node/cluster.
+   * - username
+     - cassandra
+     - Username used to connect to the Cassandra node/cluster.
+   * - password
+     - cassandra
+     - Password used to connect to the Cassandra node/cluster.
    * - time-to-live
      - 31536000
      - Seconds to expiration of Cassandra columns.
