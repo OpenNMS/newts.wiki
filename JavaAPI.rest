@@ -31,16 +31,16 @@ Sample Inserts
   ...
 
   // Create new Cassandra session instance
-  CassandraSession session = new CassandraSession("newts", "localhost", 9042, "NONE");
+  CassandraSession session = new CassandraSession("newts", "localhost", 9042, "NONE", "cassandra", "cassandra");
   // Number of seconds to keep samples for
   int ttl = 86400 * 365;
   // Codahale metric registry (http://metrics.dropwizard.io).xs
   MetricRegistry registry = new MetricRegistry();
   // Create an empty sample processor service
-  SampleProcessorService processors = new SampleProcessorService(32, Collections.emptySet());
+  SampleProcessorService processors = new SampleProcessorService(32);
 
   // Sample repositories are used for reading/writing
-  SampleRepository repo = new CassandraSampleRepository(session, ttl, registry, processors);
+  SampleRepository repo = new CassandraSampleRepository(session, ttl, registry, processors, new ContextConfigurations());
 
   // Insert!
   repo.insert(samples);
