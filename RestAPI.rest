@@ -21,12 +21,12 @@ Writing
 |                      |                                                     |
 |                      |   [                                                 |
 |                      |     {                                               |
-|                      |       'resource': [object],                         |
-|                      |       'timestamp': [milliseconds],                  |
-|                      |       'name': [string],                             |
-|                      |       'type': [string],                             |
-|                      |       'value': [numeric],                           |
-|                      |       'attributes': [associative array]             |
+|                      |       "resource": [object],                         |
+|                      |       "timestamp": [milliseconds],                  |
+|                      |       "name": [string],                             |
+|                      |       "type": [string],                             |
+|                      |       "value": [numeric],                           |
+|                      |       "attributes": [associative array]             |
 |                      |     }                                               |
 |                      |     ...                                             |
 |                      |   ]                                                 |
@@ -42,14 +42,14 @@ Writing
 |                      |                                                     |
 |                      |   [                                                 |
 |                      |     {                                               |
-|                      |       'resource': {                                 |
-|                      |         'id': '/hosts/web/cpu0',                    |
-|                      |         'attributes': { 'os': 'linux' }             |
+|                      |       "resource": {                                 |
+|                      |         "id": "/hosts/web/cpu0",                    |
+|                      |         "attributes": { "os": "linux" }             |
 |                      |       },                                            |
-|                      |       'timestamp': 1412009776000,                   |
-|                      |       'name': 'temperature',                        |
-|                      |       'type': 'GAUGE',                              |
-|                      |       'value': 99.9                                 |
+|                      |       "timestamp": 1412009776000,                   |
+|                      |       "name": "temperature",                        |
+|                      |       "type": "GAUGE",                              |
+|                      |       "value": 99.9                                 |
 |                      |     }                                               |
 |                      |   ]                                                 |
 |                      |                                                     |
