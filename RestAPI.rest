@@ -43,7 +43,7 @@ Writing
 |                      |   [                                                 |
 |                      |     {                                               |
 |                      |       "resource": {                                 |
-|                      |         "id": "/hosts/web/cpu0",                    |
+|                      |         "id": "hosts:web:cpu0",                    |
 |                      |         "attributes": { "os": "linux" }             |
 |                      |       },                                            |
 |                      |       "timestamp": 1412009776000,                   |
