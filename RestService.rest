@@ -99,6 +99,8 @@ Search
    search:
      enabled: true
      maxCacheEntries: 1000000
+     hierarchical-indexing: true
+     separatorEscaping: false
 
 All
 +++
@@ -116,6 +118,12 @@ All
      - 1000000
      - The number of previously indexed resources to maintain a cached state
        of (avoids unnecessary, redundant (re)indexing).
+   * - hierarchical-indexing
+     - true
+     - Indexes additional terms that allow the resource tree to be discovered. See `NEWTS-57` for details.
+   * - separatorEscaping
+     - false
+     - Allows resource id separators (:) to be escaped using a backslash (\:)
 
 Reports
 -------
@@ -211,5 +219,6 @@ See also
 
 The complete `Dropwizard Configuration Reference`_.
 
+.. _NEWTS-57: http://issues.opennms.org/browse/NEWTS-57
 .. _Dropwizard: http://dropwizard.io
 .. _Dropwizard Configuration Reference: http://dropwizard.io/manual/configuration.html
