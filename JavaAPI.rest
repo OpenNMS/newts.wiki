@@ -54,10 +54,10 @@ Sample Selects
   Resource resource = new Resource("/devices/sw1/interfaces");
   Timestamp start, end;
   end = Timestamp.now();
-  start = Timestamp.minus(Duration.minutes(120));
+  start = end.minus(Duration.minutes(120));
 
   // Select raw samples
-  Results<Sample> samples = repo.select(resource, Optional.of(start), Optional.of(end));
+  Results<Sample> samples = repo.select(Context.DEFAULT_CONTEXT, resource, Optional.of(start), Optional.of(end));
 
 Measurement Selects
 -------------------
@@ -68,18 +68,18 @@ Measurement Selects
   Resource resource = new Resource("/devices/sw1/interfaces");
   Timestamp start, end;
   end = Timestamp.now();
-  start = Timestamp.minus(Duration.minutes(120));
+  start = end.minus(Duration.minutes(120));
 
   // Create a result descriptor with a 5 minute sample interval (300 seconds).
   // Generate averages for the metrics named "ifInOctets" and "ifOutOctets",
   // with a heartbeat of 600 seconds; Name the aggregates "in" and "out"
   // respectively, and export them both.
   ResultDescriptor descriptor = new ResultDescriptor(300)
-      .datasource("in",  "ifInOctets",  Duration.seconds(600), StandardAggregateFunctions.AVERAGE)
-      .datasource("out", "ifOutOctets", Duration.seconds(600), StandardAggregateFunctions.AVERAGE)
+      .datasource("in",  "ifInOctets",  Duration.seconds(600), StandardAggregationFunctions.AVERAGE)
+      .datasource("out", "ifOutOctets", Duration.seconds(600), StandardAggregationFunctions.AVERAGE)
       .export("in", "out");
 
   Duration duration = Duration.minutes(15);
 
   // Select aggregated measurements
-  Results<Measurement> measurements = repo.select(resource, Optional.of(start), Optional.of(end), descriptor, duration);
+  Results<Measurement> measurements = repo.select(Context.DEFAULT_CONTEXT, resource, Optional.of(start), Optional.of(end), descriptor, Optional.of(duration));
