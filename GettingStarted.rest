@@ -29,13 +29,13 @@ Open a new terminal and:
 Download and extract Cassandra
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Substitute ``${version}`` below with the version of Cassandra to download. The
-latest 2.0.x version of Cassandra is recommended (version 2.0.16 at the time of
+latest 2.1.x version of Cassandra is recommended (version 2.1.10 at the time of
 this writing).
 
 .. code:: sh
 
    # Terminal 1
-   version=2.0.16
+   version=2.1.10
    curl http://www.apache.org/dist/cassandra/${version}/apache-cassandra-{${version}}-bin.tar.gz -o "apache-cassandra-#1-bin.tar.gz"
    tar zxvf apache-cassandra-${version}-bin.tar.gz
    cd apache-cassandra-${version}/
