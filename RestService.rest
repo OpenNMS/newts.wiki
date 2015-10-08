@@ -120,7 +120,7 @@ All
        of (avoids unnecessary, redundant (re)indexing).
    * - hierarchical-indexing
      - true
-     - Indexes additional terms that allow the resource tree to be discovered. See `NEWTS-57` for details.
+     - Indexes additional terms that allow the resource tree to be discovered. See `NEWTS-57`_ for details.
    * - separatorEscaping
      - false
      - Allows resource id separators (:) to be escaped using a backslash (\:)
