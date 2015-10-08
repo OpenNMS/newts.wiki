@@ -24,7 +24,7 @@ Sample Inserts
           new Resource("/devices/sw1/interfaces"),
           "ifInOctets",
           MetricType.COUNTER,
-          123456789000
+          new Counter(123456789000L)
       )
   );
 
