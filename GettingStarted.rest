@@ -3,6 +3,8 @@ Getting Started
 This guide will walk you through the steps to setup a simple instance of Newts
 running on a single node.
 
+If you are using Newts as part of a solution embedded into another project i.e. OpenNMS you should consult the associated documentation as some of these steps may not be required.
+
 .. contents::
 
 
