@@ -10,7 +10,7 @@ If you are using Newts as part of a solution embedded into another project i.e. 
 
 Requirements
 ------------
-* Java 7 (OpenJDK, Oracle, etc)
+* Java 8 (OpenJDK, Oracle, etc)
 * curl
 * tar
 * sed
@@ -31,28 +31,16 @@ Open a new terminal and:
 Download and extract Cassandra
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Substitute ``${version}`` below with the version of Cassandra to download. The
-latest 2.1.x version of Cassandra is recommended (version 2.1.10 at the time of
+latest 3.0.x version of Cassandra is recommended (version 3.0.5 at the time of
 this writing).
 
 .. code:: sh
 
    # Terminal 1
-   version=2.1.12
+   version=3.0.5
    curl http://www.apache.org/dist/cassandra/${version}/apache-cassandra-{${version}}-bin.tar.gz -o "apache-cassandra-#1-bin.tar.gz"
    tar zxvf apache-cassandra-${version}-bin.tar.gz
    cd apache-cassandra-${version}/
-
-Update configuration for Cassandra data and log directories
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Again, this assumes a scratch install of Cassandra in order to test out Newts,
-so issue the following commands to modify the config so that data is stored in
-the ``/tmp/`` directory. Do not do this for a system you intend to run in
-production.
-
-.. code:: sh
-
-   # Terminal 1
-   sed -i -e "s/var\/lib/tmp/g" conf/cassandra.yaml
 
 Start Cassandra in the foreground
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -75,9 +63,9 @@ The latest stable release can be downloaded from Github_.
 .. code:: sh
 
    # Terminal 2
-   curl -L https://github.com/OpenNMS/newts/releases/download/1.3.3/newts-1.3.3-bin.tar.gz -o newts-1.3.3-bin.tar.gz
-   tar xvf newts-1.3.3-bin.tar.gz
-   cd newts-1.3.3
+   curl -L https://github.com/OpenNMS/newts/releases/download/1.3.5/newts-1.3.5-bin.tar.gz -o newts-1.3.5-bin.tar.gz
+   tar xvf newts-1.3.5-bin.tar.gz
+   cd newts-1.3.5
 
 Configure and initialize Newts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
