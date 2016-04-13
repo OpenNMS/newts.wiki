@@ -31,7 +31,7 @@ Sample Inserts
   ...
 
   // Create new Cassandra session instance
-  CassandraSession session = new CassandraSession("newts", "localhost", 9042, "NONE", "cassandra", "cassandra");
+  CassandraSession session = new CassandraSession("newts", "localhost", 9042, "NONE", "cassandra", "cassandra", false);
   // Number of seconds to keep samples for
   int ttl = 86400 * 365;
   // Codahale metric registry (http://metrics.dropwizard.io).xs
