@@ -63,9 +63,9 @@ The latest stable release can be downloaded from Github_.
 .. code:: sh
 
    # Terminal 2
-   curl -L https://github.com/OpenNMS/newts/releases/download/1.4.0/newts-1.4.0-bin.tar.gz -o newts-1.4.0-bin.tar.gz
-   tar xvf newts-1.4.0-bin.tar.gz
-   cd newts-1.4.0
+   curl -L https://github.com/OpenNMS/newts/releases/download/1.4.3/newts-1.4.3-bin.tar.gz -o newts-1.4.3-bin.tar.gz
+   tar xvf newts-1.4.3-bin.tar.gz
+   cd newts-1.4.3
 
 Configure and initialize Newts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
