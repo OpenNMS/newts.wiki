@@ -10,7 +10,7 @@ Add the following dependency to your ``pom.xml``:
    <dependency>
      <groupId>org.opennms.newts</groupId>
      <artifactId>newts-cassandra</artifactId>
-     <version>1.4.0</version>
+     <version>1.4.3</version>
    </dependency>
 
 Additionally, if you wish to enable search lookups and indexing, add the
@@ -21,7 +21,7 @@ following as well:
    <dependency>
      <groupId>org.opennms.newts</groupId>
      <artifactId>newts-cassandra-search</artifactId>
-     <version>1.4.0</version>
+     <version>1.4.3</version>
    </dependency>
 
 Creating Schema
