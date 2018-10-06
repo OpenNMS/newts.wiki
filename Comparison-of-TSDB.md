@@ -185,3 +185,7 @@ Apache V2
 http://www.erol.si/2015/01/the-complete-list-of-all-timeseries-databases-for-your-iot-project/
 ## A breakdown from someone who has used some of the databases
 https://lobste.rs/s/kjn5an/recommended_reading_for_building_time_series_databases
+## Ultimate Comparison of open source TSDBs
+https://tsdbbench.github.io/Ultimate-TSDB-Comparison/
+
+It's based on the publication [Survey and Comparison of Open Source Time Series Databases](http://btw2017.informatik.uni-stuttgart.de/slidesandpapers/E4-14-109/paper_web.pdf) [[slides](http://btw2017.informatik.uni-stuttgart.de/slidesandpapers/E4-14-109/slides.pdf)].
